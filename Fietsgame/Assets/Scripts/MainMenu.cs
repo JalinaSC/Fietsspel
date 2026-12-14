@@ -5,7 +5,7 @@ public class MainMenu : MonoBehaviour
 {
     public void PlayGame()
     {
-        SceneManager.LoadScene("Level 1 Final");
+        SceneManager.LoadScene("Intro");
     }
 
     public void InstructionGame()

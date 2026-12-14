@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
+
 public class TutorialScript : MonoBehaviour
 {
     [Header("Tutorial Settings")]
@@ -30,7 +31,8 @@ public class TutorialScript : MonoBehaviour
 
     private void Update()
     {
-        if (!isTutorialActive)
+        // Tijdens de pauze geen toetsen lezen, anders gaat het spel vanzelf weer lopen
+        if (!isTutorialActive || PauseMenu.IsPaused)
             return;
 
         currentLerpTime += Time.deltaTime * scaleSpeed;
@@ -45,7 +47,7 @@ public class TutorialScript : MonoBehaviour
 
         if (Input.anyKeyDown)
         {
-            if (Input.GetKeyDown(requiredInput))
+            if (Input.GetKeyDown(requiredInput) || IsArrowFor(requiredInput))
             {
                 ResetWorldSpeed();
             }
@@ -53,6 +55,18 @@ public class TutorialScript : MonoBehaviour
             {
                 Debug.Log("Invalid input. Please press the correct button.");
             }
+        }
+    }
+
+    private bool IsArrowFor(string key)
+    {
+        switch (key.ToLower())
+        {
+            case "w": return Input.GetKeyDown(KeyCode.UpArrow);
+            case "a": return Input.GetKeyDown(KeyCode.LeftArrow);
+            case "s": return Input.GetKeyDown(KeyCode.DownArrow);
+            case "d": return Input.GetKeyDown(KeyCode.RightArrow);
+            default: return false;
         }
     }
 

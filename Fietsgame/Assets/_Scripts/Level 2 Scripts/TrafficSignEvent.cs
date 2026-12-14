@@ -12,7 +12,7 @@ public class TrafficSignEvent : EventSystemBase
 
     private void Start()
     {
-        quizzEv = FindObjectOfType<QuizzEvent>();
+        quizzEv = FindAnyObjectByType<QuizzEvent>();
     }
 
     private void Update()

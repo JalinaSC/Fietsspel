@@ -9,7 +9,8 @@ public class Counter : MonoBehaviour
     public GameObject victoryMessage;
 
     private int currentCount = 0;
-    private const int maxItems = 6;
+    [Tooltip("Aantal onderdelen dat je moet verzamelen")]
+    public int maxItems = 7;
 
     private void Awake()
     {

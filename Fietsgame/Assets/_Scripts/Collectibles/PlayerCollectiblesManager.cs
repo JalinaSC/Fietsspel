@@ -16,6 +16,7 @@ public class PlayerCollectiblesManager : MonoBehaviour
 
     void Start()
     {
+
         BikeProgress.SetActive(false);
     }
 
@@ -40,6 +41,7 @@ public class PlayerCollectiblesManager : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+
         if (other.CompareTag("Banden")) { CollectPart(0, "BANDEN", other); }
         if (other.CompareTag("Trappers")) { CollectPart(3, "TRAPPERS", other); }
         if (other.CompareTag("Remmen")) { CollectPart(4, "REMMEN", other); }
@@ -50,7 +52,13 @@ public class PlayerCollectiblesManager : MonoBehaviour
 
     private void CollectPart(int partIndex, string partName, Collider other)
     {
+        Debug.Log("COLLECTPART: " + partName);
+
         bikePart.text = partName;
+
+        if (PopupManager.Instance != null)
+            PopupManager.Instance.ShowCollectible(partName.Trim());
+
         other.gameObject.GetComponentInParent<Collider>().enabled = false;
         BikeParts[partIndex].SetActive(true);
         Transparant[partIndex].SetActive(false);
