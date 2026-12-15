@@ -123,20 +123,32 @@ public class PlayerController : MonoBehaviour
 
         Vector2 input = ctx.ReadValue<Vector2>();
 
-        if (input.x > 0.5f && currentLane < 2)
-            currentLane++;
-        else if (input.x < -0.5f && currentLane > 0)
-            currentLane--;
+        // Tijdens de tutorial mag je alleen de gevraagde kant op
+        if (input.x > 0.5f)
+        {
+            if (!TutorialScript.IsActionAllowed(TutorialAction.Right)) return;
+            if (currentLane < 2) currentLane++;
+            TutorialScript.NotifyActionUsed(TutorialAction.Right);
+        }
+        else if (input.x < -0.5f)
+        {
+            if (!TutorialScript.IsActionAllowed(TutorialAction.Left)) return;
+            if (currentLane > 0) currentLane--;
+            TutorialScript.NotifyActionUsed(TutorialAction.Left);
+        }
     }
 
     private void OnJump(InputAction.CallbackContext ctx)
     {
+        if (!TutorialScript.IsActionAllowed(TutorialAction.Jump)) return;
+
         if (ctx.performed && isGrounded)
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isGrounded = false;
 
             animator.SetTrigger("IsJumping");
+            TutorialScript.NotifyActionUsed(TutorialAction.Jump);
         }
     }
 
@@ -144,6 +156,9 @@ public class PlayerController : MonoBehaviour
     {
         if (!ctx.performed || isSliding)
             return;
+
+        if (!TutorialScript.IsActionAllowed(TutorialAction.Slide)) return;
+        TutorialScript.NotifyActionUsed(TutorialAction.Slide);
 
         if (!isGrounded)
         {
