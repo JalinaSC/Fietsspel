@@ -6,7 +6,7 @@ public class PlayerController2 : MonoBehaviour
 {
     #region Singleton
     private static PlayerController _instance;
-    public static PlayerController Instance => _instance ??= FindObjectOfType<PlayerController>() ?? new GameObject(typeof(PlayerController).Name).AddComponent<PlayerController>();
+    public static PlayerController Instance => _instance ??= FindAnyObjectByType<PlayerController>() ?? new GameObject(typeof(PlayerController).Name).AddComponent<PlayerController>();
     #endregion
 
     [Header("Movement Settings")]
@@ -170,9 +170,9 @@ public class PlayerController2 : MonoBehaviour
 
     private void HandleSlide()
     {
-        if ((Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.JoystickButton2)) && !isSliding)
+        if ((Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) && !isSliding)
         {
-            StartCoroutine(SlideRoutine());StartCoroutine(SlideRoutine());
+            StartCoroutine(SlideRoutine());
         }
     }
 

@@ -14,7 +14,7 @@ public class EndlessRunner : MonoBehaviour
         {
             if (_instance == null)
             {
-                _instance = FindObjectOfType<EndlessRunner>();
+                _instance = FindAnyObjectByType<EndlessRunner>();
 
                 if (_instance == null)
                 {
@@ -31,6 +31,9 @@ public class EndlessRunner : MonoBehaviour
 
     [SerializeField] private CheckForPath _checkforpath;
 
+    public float speedGrowthPerSecond = 0.03f;
+    public float maxSpeedMultiplier = 3f;
+    [HideInInspector] public float startScrollSpeed;
     public GameObject[] obstaclePatterns;
     public float scrollSpeed;
     public float laneDistance;
@@ -62,6 +65,8 @@ public class EndlessRunner : MonoBehaviour
 
     void Start()
     {
+        startScrollSpeed = scrollSpeed;
+
         segmentPool = new List<GameObject>();
         offscreenSpawnPosition = new Vector3(0f, 0f, offscreenSpawnPositionZ);
 
@@ -84,13 +89,10 @@ public class EndlessRunner : MonoBehaviour
     {
         if (animator != null)
         {
-            animator.SetBool("StartRunning", true);
-
-            if (animator.GetCurrentAnimatorStateInfo(0).IsName("Running"))
+            if (animator.GetCurrentAnimatorStateInfo(0).IsName("Root|Run"))
             {
                 hasStarted = true;
             }
-
         }
         else
         {
@@ -99,6 +101,10 @@ public class EndlessRunner : MonoBehaviour
 
         if (hasStarted && !_checkforpath.hasDied && !isPaused)
         {
+            scrollSpeed = Mathf.Min(
+            scrollSpeed + startScrollSpeed * speedGrowthPerSecond * Time.deltaTime,
+            startScrollSpeed * maxSpeedMultiplier);
+
             MoveEnvironment();
 
             if (hasStarted && Time.time >= nextSpawnTime)

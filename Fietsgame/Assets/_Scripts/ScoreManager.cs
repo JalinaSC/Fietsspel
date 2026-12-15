@@ -1,12 +1,14 @@
 using UnityEngine;
 using TMPro;
 
+
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager Instance;
 
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI highScoreText;
+    public bool isRunning;
 
     private int score = 0;
     private int highScore = 0;
@@ -37,15 +39,14 @@ public class ScoreManager : MonoBehaviour
 
     void Update()
     {
-        if (EndlessRunner.Instance.hasStarted)
-        {
-            scoreIncreaseTimer += Time.deltaTime;
+        if (!isRunning) return;
 
-            if (scoreIncreaseTimer >= scoreIncreaseInterval)
-            {
-                IncreaseScore(1);
-                scoreIncreaseTimer = 0f;
-            }
+        scoreIncreaseTimer += Time.deltaTime;
+
+        if (scoreIncreaseTimer >= scoreIncreaseInterval)
+        {
+            IncreaseScore(1);
+            scoreIncreaseTimer = 0f;
         }
     }
 

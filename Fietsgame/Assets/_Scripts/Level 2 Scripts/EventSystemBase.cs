@@ -48,7 +48,7 @@ public abstract class EventSystemBase : MonoBehaviour
             initialPosition = new Vector3(playerTransform.position.x, playerTransform.position.y + 2.25f, playerTransform.position.z - 5);
         }
 
-        sSpawner = FindObjectOfType<EndlessRunner>();
+        sSpawner = FindAnyObjectByType<EndlessRunner>();
         if (sSpawner == null)
         {
             Debug.LogError("EndlessRunner instance not found! Ensure EndlessRunner script is present in the scene.");

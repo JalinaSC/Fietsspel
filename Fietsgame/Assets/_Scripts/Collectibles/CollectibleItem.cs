@@ -18,6 +18,15 @@ public class CollectibleItem : MonoBehaviour
 
     [SerializeField] private GameObject FinishedBike;
 
+    [System.Serializable]
+    public class CollectibleInfo
+    {
+        public string prefabName;
+        public string displayName;
+    }
+
+    [SerializeField] private List<CollectibleInfo> collectibleInfos;
+
     void Update()
     {
         if (currentCollectible == null)
@@ -40,7 +49,6 @@ public class CollectibleItem : MonoBehaviour
 
     private void SpawnCollectible()
     {
-        Debug.Log($"Attempting to spawn collectible. canSpawnHere: {canSpawnHere}, collectibles.Count: {collectiblePrefabs.Count}, xAxisIndex: {xAxisIndex}");
 
         if (canSpawnHere && collectiblePrefabs.Count > 0)
         {
@@ -118,6 +126,9 @@ public class CollectibleItem : MonoBehaviour
         }
 
         string cleanName = currentCollectible.name.Replace("(Clone)", "").Trim();
+
+        if (PopupManager.Instance != null)
+            PopupManager.Instance.ShowCollectible(cleanName);
 
         PlayerData.Instance.AddCollectible(cleanName);
         Debug.Log($"Added {cleanName} to PlayerData.");

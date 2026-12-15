@@ -27,7 +27,7 @@ public class CheckForPath : MonoBehaviour
     {
         if (collision.collider.CompareTag("OutOfBounds") || collision.collider.CompareTag("Obstacle"))
         {
-            Debug.LogWarning("Player is out of bounds");
+            Debug.LogWarning("Dood door: " + collision.collider.name + " (tag: " + collision.collider.tag + ")", collision.collider.gameObject);
             hasDied = true;
         }
 
